@@ -1,13 +1,19 @@
+import SplitText from "./SplitText"
+
+// Sized off its own width (container query), so it fits both full-width and half-column sections.
 export default function SectionHeading({ index, title }) {
   return (
-    <h2 className="inline-flex rounded-full border border-white/15 bg-gradient-to-r from-white/12 via-white/5 to-transparent px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">
-      {title}
-      {index ? (
-        <>
-          <span className="mx-2 text-white/40">·</span>
-          {index}
-        </>
-      ) : null}
-    </h2>
+    <div className="@container">
+      <p
+        aria-hidden="true"
+        className="flex items-center gap-4 font-display text-xs font-semibold tracking-[0.2em] text-white/45 uppercase"
+      >
+        {index ? <span>({index})</span> : null}
+        <span className="heading-rule h-px flex-1 bg-linear-to-r from-white/30 to-transparent" />
+      </p>
+      <h2 className="sheen mt-5 text-[clamp(2.25rem,13cqi,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.055em]">
+        <SplitText text={title} />
+      </h2>
+    </div>
   )
 }

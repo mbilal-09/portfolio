@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/((?!assets/|work/)[^.]+)",
+      "source": "/((?!assets/)[^.]+)",
       "destination": "/",
       "permanent": false
     }

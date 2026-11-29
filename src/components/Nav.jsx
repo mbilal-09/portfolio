@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react"
+import Roll from "./Roll"
 
 const links = [
   { id: "experience", label: "Experience" },
@@ -15,17 +16,33 @@ function hold(id) {
   clicked = id
 }
 
+// Lenis scrolls in many small programmatic steps and the browser can fire `scrollend` between
+// them, so the hold ends once scroll events stop for a moment, or as soon as the user takes over.
 function subscribe(onChange) {
+  let quiet = 0
   const settle = () => {
     clicked = ""
     onChange()
   }
-  window.addEventListener("scroll", onChange, { passive: true })
-  window.addEventListener("scrollend", settle)
+  const onScroll = () => {
+    onChange()
+    window.clearTimeout(quiet)
+    quiet = window.setTimeout(settle, 160)
+  }
+  const takeOver = () => {
+    if (clicked) settle()
+  }
+  window.addEventListener("scroll", onScroll, { passive: true })
+  window.addEventListener("wheel", takeOver, { passive: true })
+  window.addEventListener("touchstart", takeOver, { passive: true })
+  window.addEventListener("keydown", takeOver)
   window.addEventListener("resize", onChange)
   return () => {
-    window.removeEventListener("scroll", onChange)
-    window.removeEventListener("scrollend", settle)
+    window.clearTimeout(quiet)
+    window.removeEventListener("scroll", onScroll)
+    window.removeEventListener("wheel", takeOver)
+    window.removeEventListener("touchstart", takeOver)
+    window.removeEventListener("keydown", takeOver)
     window.removeEventListener("resize", onChange)
   }
 }
@@ -76,7 +93,8 @@ export default function Nav() {
         <a
           href="#top"
           aria-label="Back to top"
-          className="hidden size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-white to-zinc-300 font-display text-[11px] font-extrabold tracking-[-0.04em] text-black transition duration-300 ease-out hover:opacity-80 sm:grid"
+          data-magnetic
+          className="hidden size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-white to-zinc-300 font-display text-[11px] font-extrabold tracking-[-0.04em] text-black shadow-[0_0_0_0_rgba(186,210,255,0)] transition duration-300 ease-out hover:shadow-[0_0_20px_4px_rgba(186,210,255,0.35)] sm:grid"
         >
           MB
         </a>
@@ -100,12 +118,16 @@ export default function Nav() {
                     current ? "text-white" : "text-white/60 hover:text-white"
                   }`}
                 >
-                  {link.label}
+                  <Roll>{link.label}</Roll>
                 </a>
               </li>
             )
           })}
         </ul>
+        <span
+          aria-hidden="true"
+          className="nav-progress pointer-events-none absolute inset-x-5 -bottom-px h-px bg-linear-to-r from-white/0 via-white/80 to-[#bad2ff]"
+        />
       </nav>
     </header>
   )

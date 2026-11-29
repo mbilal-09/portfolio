@@ -25,6 +25,8 @@
         background: #f3f3f5;
         color: #111111;
         font-family: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+        /* Some Chrome builds print fi/fl ligatures without a text mapping, so ATS reads "of?ce". */
+        font-variant-ligatures: no-common-ligatures;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -86,11 +88,6 @@
         page-break-before: always;
       }
 
-      .header {
-        padding-bottom: 3.5mm;
-        border-bottom: 1px solid #e6e6ea;
-      }
-
       .kicker {
         display: inline-flex;
         align-items: center;
@@ -99,9 +96,17 @@
         padding: 1.2mm 3mm;
         font-size: 8px;
         font-weight: 600;
-        letter-spacing: 0.16em;
+        /* Wider tracking makes PDF parsers (and ATS) read the label as "E X P E R I E N C E". */
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #3a3a40;
+      }
+
+      /* The tight tracking also shrinks the spaces, so "Muhammad Bilal" read as one word. */
+      h1,
+      h3,
+      .role {
+        word-spacing: 0.1em;
       }
 
       h1 {
@@ -118,20 +123,6 @@
         font-weight: 700;
         letter-spacing: -0.04em;
         color: #6b6b73;
-      }
-
-      .tagline {
-        margin: 2.2mm 0 0;
-        font-family: "Inter Tight", sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        color: #111111;
-      }
-
-      .tagline span {
-        color: #8a8a92;
-        font-weight: 600;
       }
 
       .contacts {
@@ -156,6 +147,15 @@
         flex: none;
       }
 
+      .status::before {
+        content: "";
+        width: 1.8mm;
+        height: 1.8mm;
+        margin: 0 0.75mm;
+        border-radius: 999px;
+        background: #4ade80;
+      }
+
       .summary {
         max-width: 172mm;
         margin-top: 3.8mm;
@@ -176,7 +176,7 @@
         display: grid;
         grid-template-columns: 40mm 1fr;
         gap: 4mm;
-        padding: 2.2mm 0;
+        padding: 2mm 0;
         border-bottom: 1px solid #e6e6ea;
       }
 
@@ -185,6 +185,7 @@
       }
 
       .when {
+        margin: 0;
         font-size: 10px;
         color: #5e5e66;
         padding-top: 0.4mm;
@@ -224,33 +225,25 @@
         color: #3a3a40;
       }
 
+      /* Native markers, not a positioned ::before: a positioned li is printed last, so PDF parsers
+         read every bullet after the Stack section instead of under its job. */
       .detail {
         margin: 1.2mm 0 0;
-        padding: 0;
-        list-style: none;
+        padding-left: 3.4mm;
       }
 
       .detail li {
-        position: relative;
-        padding-left: 3mm;
         font-size: 10.5px;
         line-height: 1.4;
         color: #5e5e66;
       }
 
-      .detail li + li {
-        margin-top: 0.6mm;
+      .detail li::marker {
+        color: rgba(17, 17, 17, 0.45);
       }
 
-      .detail li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 1.6mm;
-        width: 1.1mm;
-        height: 1.1mm;
-        border-radius: 999px;
-        background: rgba(17, 17, 17, 0.45);
+      .detail li + li {
+        margin-top: 0.6mm;
       }
 
       .pills {
@@ -269,7 +262,7 @@
       }
 
       .project {
-        padding: 1.6mm 0;
+        padding: 1.2mm 0;
         border-bottom: 1px solid #e6e6ea;
       }
 
@@ -319,10 +312,9 @@
   </head>
   <body>
     <main>
-      <header class="header">
+      <header>
         <h1>Muhammad Bilal</h1>
         <p class="role">Mid-Level Full Stack Developer | Frontend Specialist</p>
-        <p class="tagline">I ship <span>ideas</span> into <span>apps</span>.</p>
         <p class="contacts">
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -331,7 +323,7 @@
             </svg>
             Karachi, Pakistan
           </span>
-          <span>Open to work</span>
+          <span class="status">Open to work</span>
           <a href="mailto:bilalkhanshakir@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -366,12 +358,14 @@
           </a>
         </p>
         <p class="summary">
-          Full Stack Developer with 3 years building web and mobile apps. Frontend-focused — clean
-          interfaces and smooth flows — with solid work across APIs, backend, and databases.
+          I turn your visionary ideas into tangible reality. I'm M. Bilal, a Full Stack Developer with 3
+          years of professional experience building web and mobile applications. I turn ideas into
+          practical products that are simple to use, visually clear, and reliable. Most of my work is
+          frontend — clean interfaces and smooth flows — and I also work on APIs, backend, and databases.
         </p>
         <p class="summary">
-          JavaScript, TypeScript, React, Next.js, React Native, Flutter, Node.js, and Firebase.
-          Currently pursuing a Bachelor's in Computer Science.
+          I work with JavaScript, TypeScript, React, Next.js, React Native, Flutter, Node.js, and
+          Firebase. Alongside this, I'm pursuing a Bachelor's degree in Computer Science.
         </p>
       </header>
 
@@ -384,12 +378,12 @@
             <p class="meta">DigiTrends · Full-time · On-site</p>
             <ul class="detail">
               <li>
-                Built Jadwa Investment’s frontend on web and React Native: live prices and trading over
-                SignalR, fund subscribe and redeem, portfolio and statements, and riyal and dollar
-                transfers.
+                Built the frontend of Jadwa Investment, a Saudi investing app, on the web portal and in
+                the React Native app: live prices and trading over SignalR, fund subscribe and redeem,
+                portfolio and statements, and riyal and dollar transfers.
               </li>
               <li>
-                Shipped Dono Volunteering, GI Connect, and the Pharma Asia, Build Asia, and Health Asia
+                Worked on Dono Volunteering, GI Connect, and the Pharma Asia, Build Asia, and Health Asia
                 conference apps.
               </li>
             </ul>
@@ -407,12 +401,12 @@
             <p class="meta">Freelance</p>
             <ul class="detail">
               <li>
-                Built EctoTrack’s frontend from scratch in React, Vite, and Firebase: inventory,
-                vehicles, purchasing, and the dashboard.
+                Built the whole frontend of EctoTrack, a construction management app, from scratch in
+                React, Vite, and Firebase: inventory, vehicles, purchasing, and the dashboard.
               </li>
               <li>
-                Shipped Ask Me Anything to the App Store (chat UI, OpenAI, RevenueCat). Also worked on
-                Dream Meaning PRO.
+                Built the chat screens, OpenAI integration, and RevenueCat subscriptions for Ask Me
+                Anything, and shipped it to the App Store. Also worked on Dream Meaning PRO.
               </li>
             </ul>
             <p class="tech">
@@ -429,8 +423,8 @@
             <h3>Junior Full Stack Developer</h3>
             <p class="meta">DigiApp Solutions · Full-time · On-site</p>
             <ul class="detail">
-              <li>Built and shipped web and mobile features with React, Node.js, and MongoDB.</li>
-              <li>Owned responsive UI work and REST APIs that powered those features end to end.</li>
+              <li>Developed web and mobile applications using React, Node.js, and MongoDB.</li>
+              <li>Built responsive user interfaces and backend APIs to support application features.</li>
             </ul>
             <p class="tech">
               <span>React.js</span><span>Next.js</span><span>React Native</span><span>Firebase</span>
@@ -444,8 +438,8 @@
             <h3>MERN Stack Intern</h3>
             <p class="meta">BNG Labs · Internship · Remote</p>
             <ul class="detail">
-              <li>Implemented product features on a live MERN stack with React, Node.js, and MongoDB.</li>
-              <li>Paired with the team on reviews, bug fixes, and day-to-day delivery.</li>
+              <li>Worked on web application features using React, Node.js, and MongoDB.</li>
+              <li>Collaborated with the development team to build and improve real-world applications.</li>
             </ul>
             <p class="tech">
               <span>React.js</span><span>Next.js</span><span>JavaScript</span><span>TypeScript</span>
@@ -488,13 +482,14 @@
           <h3>Jadwa Investment</h3>
           <p class="meta">Saudi fintech · DigiTrends</p>
           <p>
-            Saudi app for Shariah-compliant investing — portfolio, fund subscribe and redeem, Saudi
-            Exchange trading, riyal and dollar transfers, and statements.
+            A Saudi app for Shariah-compliant investing. People see their portfolio, subscribe to funds
+            and redeem them, trade on the Saudi Exchange, move money in riyal and dollars, and open
+            statements.
           </p>
           <p>
-            Built the web portal and React Native frontend: live prices and trading over SignalR, fund
-            flows, portfolio and statements, and multi-currency transfers. React.js, React Native,
-            SignalR.
+            I built the frontend of both the web portal and the React Native app: live prices and trading
+            over SignalR, fund subscribe and redeem flows, portfolio and statements screens, and riyal and
+            dollar transfers. React.js, React Native, SignalR.
           </p>
           <p class="links">
             <a href="https://portal.jadwa.com/">Web</a>
@@ -506,12 +501,12 @@
           <h3>EctoTrack</h3>
           <p class="meta">Construction · Freelance</p>
           <p>
-            Inventory, vehicles, and purchasing in one place for construction teams across multiple
-            sites — so the site and the office share the same records.
+            For construction teams working across more than one site. Inventory, vehicles, and purchasing
+            stay in one place, so the site and the office look at the same records.
           </p>
           <p>
-            Built the frontend from scratch: inventory, vehicles, purchasing, and the dashboard. React,
-            Vite, Firebase.
+            I built the whole frontend from scratch: the inventory, vehicles, and purchasing modules and the
+            dashboard. React, Vite, Firebase.
           </p>
           <p class="links"><a href="https://ectotrack.com/">Web</a></p>
         </article>
@@ -519,12 +514,12 @@
           <h3>Ask Me Anything</h3>
           <p class="meta">AI assistant · Freelance</p>
           <p>
-            OpenAI chat app for answers, essays, emails, and short copy, with weekly, monthly, and
-            yearly plans in-app.
+            A chat app powered by OpenAI. It answers questions and writes essays, emails, and short copy,
+            with weekly, monthly, and yearly plans inside the app.
           </p>
           <p>
-            Built the chat UI and OpenAI integration, wired RevenueCat subscriptions, and shipped to the
-            App Store. Flutter, Firebase, OpenAI, RevenueCat.
+            I built the chat screens and the OpenAI integration, set up the in-app subscriptions with
+            RevenueCat, and shipped it to the App Store. Flutter, Firebase, OpenAI, RevenueCat.
           </p>
           <p class="links">
             <a href="https://apps.apple.com/us/app/ask-me-anything-ai-assistant/id1667766826">iOS</a>
@@ -534,7 +529,8 @@
           <h3>Dream Meaning PRO</h3>
           <p class="meta">AI · Freelance</p>
           <p>
-            Log a dream and get symbol explanations via OpenAI, plus a dream dictionary and paid plans.
+            You write down a dream and the app explains the symbols with OpenAI. It also has a dream
+            dictionary and paid plans.
           </p>
           <p class="links">
             <a href="https://apps.apple.com/us/app/dream-meaning-pro/id6447387536">iOS</a>
@@ -544,8 +540,8 @@
           <h3>Dono Volunteering</h3>
           <p class="meta">Volunteering · DigiTrends</p>
           <p>
-            Connects students, nonprofits, and local businesses. Students pick up donated food, follow a
-            route, and log hours — with live location during delivery.
+            Connects students, nonprofits, and local businesses. A student can pick up donated food,
+            follow a route, and get their hours logged.
           </p>
           <p class="links">
             <a href="https://play.google.com/store/apps/details?id=com.dono">Android</a>
@@ -556,18 +552,15 @@
           <h3>GI Connect</h3>
           <p class="meta">Medical · DigiTrends</p>
           <p>
-            Site for gastroenterology professionals in Pakistan — guidelines, lectures, research, and a
-            community for events and peers.
+            A website for gastroenterology professionals in Pakistan. Guidelines, lectures, research, and
+            a community for events and other people in the field.
           </p>
           <p class="links"><a href="https://gi-connects.com/">Web</a></p>
         </article>
         <article class="project">
           <h3>Pharma Asia</h3>
           <p class="meta">Conference · DigiTrends</p>
-          <p>
-            Companion app for Pharma Asia — exhibitors, speakers, and sessions so visitors can plan the
-            day.
-          </p>
+          <p>The companion app for the Pharma Asia conference. Visitors look up exhibitors, speakers, and sessions.</p>
           <p class="links">
             <a href="https://play.google.com/store/apps/details?id=com.pharmaasia">Android</a>
             <a href="https://apps.apple.com/us/app/pharma-asia/id6755405385">iOS</a>
