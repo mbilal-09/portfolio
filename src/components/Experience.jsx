@@ -69,7 +69,11 @@ export default function Experience() {
                 >
                   <div className="sm:col-span-3">
                     <p className="text-sm text-white/70 transition duration-300 group-hover:text-white">{item.period}</p>
-                    <p className="mt-1 flex items-center gap-2 text-sm text-white/45 transition duration-300 group-hover:text-white/70">
+                    {/* Ongoing durations count to today, so the prerendered build can be a month behind. */}
+                    <p
+                      suppressHydrationWarning
+                      className="mt-1 flex items-center gap-2 text-sm text-white/45 transition duration-300 group-hover:text-white/70"
+                    >
                       {durationFor(item.period)}
                       {item.period.endsWith("Present") ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">

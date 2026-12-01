@@ -1,15 +1,15 @@
 {
   "eslint.config.js": {
-    "mtime": 1794564906.4654975,
-    "seen": 1794832574.558999,
-    "ast_hash": "3aa4b57d7f08181d86bde52a4dcb7f22",
-    "semantic_hash": "3aa4b57d7f08181d86bde52a4dcb7f22"
+    "mtime": 1796137982.8242002,
+    "seen": 1796138077.676618,
+    "ast_hash": "c1e5bac66ed37389d5e62d8a31de5fa9",
+    "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1794699507.1009202,
-    "seen": 1794832574.5590038,
-    "ast_hash": "6185896fe231e68d10f328ade6d8e536",
-    "semantic_hash": "6185896fe231e68d10f328ade6d8e536"
+    "mtime": 1796137883.961965,
+    "seen": 1796138077.676626,
+    "ast_hash": "98fbe54eccccad6edefc7fba0a4c3b18",
+    "semantic_hash": ""
   },
   "src/App.jsx": {
     "mtime": 1795974451.0585775,
@@ -18,15 +18,15 @@
     "semantic_hash": ""
   },
   "src/components/Contact.jsx": {
-    "mtime": 1795973655.0354283,
-    "seen": 1795973851.77948,
-    "ast_hash": "269597e05e44f1b476563de9ba8fde88",
+    "mtime": 1796137893.878416,
+    "seen": 1796138077.6766322,
+    "ast_hash": "54bb67a5acf66fd0b368fc91dd95d595",
     "semantic_hash": ""
   },
   "src/components/Experience.jsx": {
-    "mtime": 1795974509.6591291,
-    "seen": 1795975164.803463,
-    "ast_hash": "42c2771ee557c51dd46af5d3dbe76679",
+    "mtime": 1796137894.677175,
+    "seen": 1796138077.6766331,
+    "ast_hash": "dd167733f2eafd5c4d0fc5eb5493d60c",
     "semantic_hash": ""
   },
   "src/components/GlassCursor.jsx": {
@@ -84,10 +84,10 @@
     "semantic_hash": ""
   },
   "src/main.jsx": {
-    "mtime": 1794759832.263293,
-    "seen": 1794832574.559018,
-    "ast_hash": "f73bea560e1215521bd7b2ac630cd4ba",
-    "semantic_hash": "f73bea560e1215521bd7b2ac630cd4ba"
+    "mtime": 1796138770.8624763,
+    "seen": 1796138775.130176,
+    "ast_hash": "d3fb998d3f55cbff3bbc866615eaeb86",
+    "semantic_hash": ""
   },
   "vercel.json": {
     "mtime": 1795973491.5780592,
@@ -108,15 +108,15 @@
     "semantic_hash": "5fa7121820b390557ffd2c03e96041d6"
   },
   "index.html": {
-    "mtime": 1794758247.5811715,
-    "seen": 1794832574.559021,
-    "ast_hash": "c189b8e9e5715462b4fca89905ecc9a2",
-    "semantic_hash": "c189b8e9e5715462b4fca89905ecc9a2"
+    "mtime": 1796137959.6299942,
+    "seen": 1796138077.676658,
+    "ast_hash": "01e44138ce7ebb61f6b048865b6d9b59",
+    "semantic_hash": ""
   },
   "public/cv.html": {
-    "mtime": 1795976245.2636302,
-    "seen": 1796136929.992181,
-    "ast_hash": "78b354d411860cc08829347600b4a8a0",
+    "mtime": 1796137965.1293747,
+    "seen": 1796138077.6766589,
+    "ast_hash": "628ece2e8b301c065720bf99d9e5aa6b",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -131,12 +131,6 @@
     "ast_hash": "5872b76dff306325433fbecb1137cb37",
     "semantic_hash": ""
   },
-  "public/favicon.jpg": {
-    "mtime": 1794757528.9396932,
-    "seen": 1794832574.5590248,
-    "ast_hash": "07e6bd0835087969c08ecd1c39ff21fe",
-    "semantic_hash": "07e6bd0835087969c08ecd1c39ff21fe"
-  },
   "public/portrait.jpg": {
     "mtime": 1794757516.809519,
     "seen": 1794832574.559026,
@@ -144,9 +138,9 @@
     "semantic_hash": "432885a54e9f0ce574b28cd112a32d8a"
   },
   "src/components/Nav.jsx": {
-    "mtime": 1795974433.5804038,
-    "seen": 1795975164.803468,
-    "ast_hash": "3c710553bbc24d157a75efe3b08627ff",
+    "mtime": 1796137893.0441146,
+    "seen": 1796138077.676638,
+    "ast_hash": "4eaa8ef6d8ec02e59548c74032c3788f",
     "semantic_hash": ""
   },
   "src/components/Arrow.jsx": {
@@ -156,9 +150,9 @@
     "semantic_hash": ""
   },
   "src/components/Intro.jsx": {
-    "mtime": 1795973574.0857966,
-    "seen": 1795973851.7794838,
-    "ast_hash": "d43d6410406b1d7af51479a6531d217f",
+    "mtime": 1796137902.9403908,
+    "seen": 1796138077.676637,
+    "ast_hash": "ff2ddd10e8682104b3696e37e6d6549d",
     "semantic_hash": ""
   },
   "src/components/Roll.jsx": {
@@ -171,6 +165,24 @@
     "mtime": 1795973521.327404,
     "seen": 1795973851.779493,
     "ast_hash": "eaf529c1cb3ebe6ca1820ecb3ed23cdb",
+    "semantic_hash": ""
+  },
+  "src/prerender.jsx": {
+    "mtime": 1796137882.8757036,
+    "seen": 1796138077.6766489,
+    "ast_hash": "8e5f5e605d9d6ee1b9680eb879bba40c",
+    "semantic_hash": ""
+  },
+  "public/icon.png": {
+    "mtime": 1796137935.2903621,
+    "seen": 1796138077.676662,
+    "ast_hash": "ad060a4b9d9beaee1268ad8efe5d81d8",
+    "semantic_hash": ""
+  },
+  "public/og.jpg": {
+    "mtime": 1796137935.2486088,
+    "seen": 1796138077.676663,
+    "ast_hash": "9a7dde2002b723eff5105dd9e364cea0",
     "semantic_hash": ""
   },
   "yarn.lock": {

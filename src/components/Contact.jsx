@@ -98,10 +98,11 @@ export default function Contact() {
         </div>
 
         <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs text-white/45 sm:mt-32">
-          <p>
+          {/* Year and clock come from the build when prerendered and from now when hydrated. */}
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}
           </p>
-          <p className="inline-flex items-center gap-2">
+          <p suppressHydrationWarning className="inline-flex items-center gap-2">
             <span className="pulse-dot" />
             {site.location.split(",")[0]} · {time} PKT
           </p>

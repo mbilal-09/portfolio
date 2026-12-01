@@ -65,7 +65,7 @@ function sectionInView() {
 }
 
 export default function Nav() {
-  const active = useSyncExternalStore(subscribe, activeSection)
+  const active = useSyncExternalStore(subscribe, activeSection, () => "")
   const nav = useRef(null)
   const pill = useRef(null)
 

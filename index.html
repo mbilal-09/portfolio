@@ -3,43 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Bilal — Mid-Level Full Stack Developer | Frontend Specialist</title>
+    <script>
+      // Runs before the prerendered page paints: hide reveal content until it animates, and pick the
+      // once-per-session intro curtain here so the markup React hydrates stays the same for every visit.
+      ;(function (root) {
+        root.classList.add("js")
+        try {
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) {
+            root.classList.add("intro")
+            sessionStorage.setItem("intro", "1")
+          }
+        } catch (e) {}
+      })(document.documentElement)
+    </script>
+    <title>Muhammad Bilal — Full Stack Developer | React &amp; React Native</title>
     <meta
       name="description"
-      content="Muhammad Bilal is a Full Stack Developer with 3 years of experience building web and mobile apps in React, React Native, Flutter, and Node.js."
+      content="Muhammad Bilal is a Full Stack Developer in Karachi, Pakistan, with 3 years building web and mobile apps in React, Next.js, React Native, Flutter, and Node.js."
     />
     <meta name="author" content="Muhammad Bilal" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#050505" />
     <link rel="canonical" href="https://mbilal.vercel.app/" />
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
     <link rel="me" href="https://github.com/mbilal-09" />
     <link rel="me" href="https://www.linkedin.com/in/m-bilaal/" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Muhammad Bilal" />
     <meta property="og:url" content="https://mbilal.vercel.app/" />
-    <meta property="og:title" content="Muhammad Bilal — Mid-Level Full Stack Developer | Frontend Specialist" />
+    <meta property="og:title" content="Muhammad Bilal — Full Stack Developer | React &amp; React Native" />
     <meta
       property="og:description"
-      content="Muhammad Bilal is a Full Stack Developer with 3 years of experience building web and mobile apps in React, React Native, Flutter, and Node.js."
+      content="Muhammad Bilal is a Full Stack Developer in Karachi, Pakistan, with 3 years building web and mobile apps in React, Next.js, React Native, Flutter, and Node.js."
     />
-    <meta property="og:image" content="https://mbilal.vercel.app/portrait.jpg" />
-    <meta property="og:image:alt" content="Portrait of Muhammad Bilal" />
-    <meta property="og:image:width" content="800" />
-    <meta property="og:image:height" content="1000" />
+    <meta property="og:image" content="https://mbilal.vercel.app/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Muhammad Bilal, Full Stack Developer — portrait with name and stack" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
     <meta property="profile:first_name" content="Muhammad" />
     <meta property="profile:last_name" content="Bilal" />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Muhammad Bilal — Mid-Level Full Stack Developer | Frontend Specialist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Bilal — Full Stack Developer | React &amp; React Native" />
     <meta
       name="twitter:description"
-      content="Muhammad Bilal is a Full Stack Developer with 3 years of experience building web and mobile apps in React, React Native, Flutter, and Node.js."
+      content="Muhammad Bilal is a Full Stack Developer in Karachi, Pakistan, with 3 years building web and mobile apps in React, Next.js, React Native, Flutter, and Node.js."
     />
-    <meta name="twitter:image" content="https://mbilal.vercel.app/portrait.jpg" />
-    <meta name="twitter:image:alt" content="Portrait of Muhammad Bilal" />
+    <meta name="twitter:image" content="https://mbilal.vercel.app/og.jpg" />
+    <meta name="twitter:image:alt" content="Muhammad Bilal, Full Stack Developer — portrait with name and stack" />
 
     <script type="application/ld+json">
       {
@@ -58,7 +73,7 @@
             "@type": "ProfilePage",
             "@id": "https://mbilal.vercel.app/#profile",
             "url": "https://mbilal.vercel.app/",
-            "name": "Muhammad Bilal — Mid-Level Full Stack Developer | Frontend Specialist",
+            "name": "Muhammad Bilal — Full Stack Developer | React & React Native",
             "isPartOf": { "@id": "https://mbilal.vercel.app/#website" },
             "about": { "@id": "https://mbilal.vercel.app/#person" },
             "mainEntity": { "@id": "https://mbilal.vercel.app/#person" },
@@ -79,6 +94,11 @@
               "addressLocality": "Karachi",
               "addressCountry": "PK"
             },
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "Full Stack Developer",
+              "occupationLocation": { "@type": "City", "name": "Karachi" }
+            },
             "worksFor": {
               "@type": "Organization",
               "name": "DigiTrends"
@@ -88,14 +108,25 @@
               "name": "Saylani Mass IT Training"
             },
             "knowsAbout": [
+              "Full stack development",
+              "Frontend development",
+              "Mobile app development",
               "JavaScript",
               "TypeScript",
               "React",
               "Next.js",
               "React Native",
               "Flutter",
+              "Dart",
               "Node.js",
-              "Firebase"
+              "Express",
+              "MongoDB",
+              "Firebase",
+              "Supabase",
+              "Tailwind CSS",
+              "Redux Toolkit",
+              "SignalR",
+              "OpenAI API"
             ],
             "sameAs": [
               "https://github.com/mbilal-09",

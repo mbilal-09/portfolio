@@ -84,6 +84,11 @@ html.lenis body {
 /* ---------- Intro curtain ---------- */
 
 .intro-curtain {
+  display: none;
+}
+
+html.intro .intro-curtain {
+  display: grid;
   animation: curtain-up 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.1s forwards;
 }
 

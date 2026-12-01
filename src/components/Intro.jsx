@@ -1,43 +1,20 @@
-import { useLayoutEffect, useState } from "react"
+import { useEffect } from "react"
 import { site } from "../content"
 import SplitText from "./SplitText"
 
-function firstVisit() {
-  try {
-    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")
-  } catch {
-    return false
-  }
-}
-
-// A curtain with the name plays once per tab session. While html.intro is set, reveals that
-// start get the --intro delay, so the hero animates in as the curtain lifts.
+// A curtain with the name plays once per tab session. The inline script in index.html sets html.intro
+// before first paint (so prerendered markup stays identical for hydration); CSS shows the curtain only
+// then, and while it is set, reveals that start get the --intro delay so the hero animates in as it lifts.
 export default function Intro() {
-  const [playing, setPlaying] = useState(firstVisit)
-
-  useLayoutEffect(() => {
-    if (!playing) return
+  useEffect(() => {
     const root = document.documentElement
-    root.classList.add("intro")
-    try {
-      sessionStorage.setItem("intro", "1")
-    } catch {
-      // Storage blocked: the intro just plays again next load.
-    }
-    const done = window.setTimeout(() => {
-      root.classList.remove("intro")
-      setPlaying(false)
-    }, 2050)
-    return () => {
-      window.clearTimeout(done)
-      root.classList.remove("intro")
-    }
-  }, [playing])
-
-  if (!playing) return null
+    if (!root.classList.contains("intro")) return
+    const done = window.setTimeout(() => root.classList.remove("intro"), 2050)
+    return () => window.clearTimeout(done)
+  }, [])
 
   return (
-    <div aria-hidden="true" className="intro-curtain fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-canvas">
+    <div aria-hidden="true" className="intro-curtain fixed inset-0 z-[100] place-items-center overflow-hidden bg-canvas">
       <p className="intro-name sheen px-6 text-center font-display text-[clamp(2.25rem,7vw,5rem)] leading-none font-extrabold tracking-[-0.05em]">
         <SplitText text={site.name} />
       </p>
