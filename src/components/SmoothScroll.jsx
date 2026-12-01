@@ -8,10 +8,10 @@ export default function SmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.09,
+      lerp: 0.14,
       smoothWheel: true,
       anchors: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.4,
     })
 
     // Lenis animates in-page anchor clicks but leaves the browser's own jump in place, so the page
