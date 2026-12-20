@@ -200,8 +200,8 @@ export const site = {
     },
     {
       period: "June 2024 — Present",
-      role: "Freelancer",
-      place: "Freelance",
+      role: "Freelance Full Stack Developer",
+      place: "Self-employed · Freelance",
       stack: [
         "Next.js",
         "Vite",
@@ -223,7 +223,7 @@ export const site = {
     {
       period: "Jan 2024 — May 2024",
       role: "Junior Full Stack Developer",
-      place: "DigiApp Solutions · Full-time · On-site",
+      place: "DigiApps Solutions · Full-time · On-site",
       stack: [
         "React.js",
         "Next.js",
